@@ -1,6 +1,14 @@
-export default function ZoneCard({ name, specs, price, badge }) {
+export default function ZoneCard({
+  name,
+  specs,
+  priceText,
+  badge,
+  selectLabel,
+  isSelected,
+  onSelect,
+}) {
   return (
-    <article className="zone-card">
+    <article className={`zone-card ${isSelected ? "zone-card-active" : ""}`}>
       <div>
         <div className="zone-card-top">
           <h3 className="zone-title">{name}</h3>
@@ -10,7 +18,10 @@ export default function ZoneCard({ name, specs, price, badge }) {
       </div>
 
       <div className="zone-footer">
-        <span className="zone-price">{price}</span>
+        <span className="zone-price">{priceText}</span>
+        <button type="button" className="zone-btn" onClick={onSelect}>
+          {selectLabel}
+        </button>
       </div>
     </article>
   );
